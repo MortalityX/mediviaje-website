@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contacto – MediViaje</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:   #003B73;
+      --sky:    #00AEEF;
+      --yellow: #F4C300;
+      --dark:   #2C2C2C;
+      --light:  #F5F7FA;
+      --white:  #FFFFFF;
+      --green:  #25D366;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Open Sans', sans-serif; color: var(--dark); background: var(--white); }
+    h1, h2, h3, h4 { font-family: 'Montserrat', sans-serif; font-weight: 700; }
+    a { text-decoration: none; color: inherit; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      background: var(--navy);
+      padding: 0 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.2);
+    }
+
+    .nav-logo-text {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 1.5rem;
+      color: var(--white);
+      letter-spacing: 1px;
+    }
+
+    .nav-logo-text span { color: var(--sky); }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--white);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--yellow); }
+    .nav-links a.active { color: var(--yellow); }
+
+    .nav-cta {
+      background: var(--yellow);
+      color: var(--navy) !important;
+      padding: 10px 24px;
+      border-radius: 50px;
+      font-weight: 700 !important;
+    }
+
+    .nav-cta:hover { background: var(--sky) !important; color: var(--white) !important; }
+
+    /* ── PAGE HERO ── */
+    .page-hero {
+      background: var(--navy);
+      padding: 140px 5% 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page-hero::before {
+      content: '';
+      position: absolute;
+      top: -100px; right: -100px;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(0,174,239,0.12) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .page-hero::after {
+      content: '';
+      position: absolute;
+      bottom: -60px; left: 30%;
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(244,195,0,0.07) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .page-hero-content { position: relative; z-index: 2; max-width: 700px; }
+
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 24px;
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.6);
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    .breadcrumb a { color: var(--sky); transition: color 0.2s; }
+    .breadcrumb a:hover { color: var(--yellow); }
+    .breadcrumb span { color: rgba(255,255,255,0.4); }
+
+    .page-hero-label {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--sky);
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .page-hero h1 {
+      font-size: clamp(2.2rem, 4vw, 3.2rem);
+      color: var(--white);
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+
+    .page-hero h1 span { color: var(--yellow); }
+
+    .page-hero p {
+      color: rgba(255,255,255,0.75);
+      font-size: 1.1rem;
+      line-height: 1.7;
+      max-width: 580px;
+    }
+
+    /* ── QUICK CONTACT STRIP ── */
+    .quick-contact {
+      background: var(--yellow);
+      padding: 0 5%;
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      divide-color: rgba(0,59,115,0.15);
+    }
+
+    .quick-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 28px 24px;
+      text-decoration: none;
+      color: var(--navy);
+      border-right: 1px solid rgba(0,59,115,0.15);
+      transition: background 0.2s;
+    }
+
+    .quick-item:last-child { border-right: none; }
+    .quick-item:hover { background: rgba(0,59,115,0.08); }
+
+    .quick-icon {
+      width: 52px; height: 52px;
+      background: var(--navy);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+
+    .quick-label {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: rgba(0,59,115,0.6);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .quick-value {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--navy);
+    }
+
+    /* ── MAIN CONTACT SECTION ── */
+    .contact-main {
+      padding: 90px 5%;
+      background: var(--light);
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 64px;
+      align-items: start;
+    }
+
+    .contact-info { }
+
+    .section-label {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--sky);
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      color: var(--navy);
+      margin-bottom: 20px;
+      line-height: 1.2;
+    }
+
+    .contact-info > p {
+      color: #555;
+      line-height: 1.7;
+      margin-bottom: 40px;
+    }
+
+    .contact-cards { display: flex; flex-direction: column; gap: 16px; }
+
+    .contact-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+      transition: all 0.3s ease;
+      text-decoration: none;
+      color: inherit;
+      border-left: 4px solid transparent;
+    }
+
+    .contact-card:hover {
+      transform: translateX(6px);
+      box-shadow: 0 8px 28px rgba(0,59,115,0.1);
+      border-left-color: var(--yellow);
+    }
+
+    .contact-card-icon {
+      width: 52px; height: 52px;
+      min-width: 52px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+    }
+
+    .contact-card-icon.phone  { background: rgba(0,59,115,0.08); }
+    .contact-card-icon.whatsapp { background: rgba(37,211,102,0.1); }
+    .contact-card-icon.email  { background: rgba(0,174,239,0.1); }
+    .contact-card-icon.hours  { background: rgba(244,195,0,0.15); }
+
+    .contact-card-label {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--sky);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .contact-card-value {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--navy);
+      display: block;
+    }
+
+    .contact-card-sub {
+      font-size: 0.82rem;
+      color: #888;
+      display: block;
+      margin-top: 2px;
+    }
+
+    /* ── FORM ── */
+    .contact-form-wrap {
+      background: var(--white);
+      border-radius: 24px;
+      padding: 48px 40px;
+      box-shadow: 0 8px 40px rgba(0,59,115,0.1);
+    }
+
+    .form-header { margin-bottom: 32px; }
+
+    .form-header h3 {
+      color: var(--navy);
+      font-size: 1.4rem;
+      margin-bottom: 8px;
+    }
+
+    .form-header p {
+      color: #777;
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    .form-group { margin-bottom: 20px; }
+
+    .form-group label {
+      display: block;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .form-group label .required { color: #E53935; margin-left: 2px; }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 14px 18px;
+      border: 2px solid #E8EDF2;
+      border-radius: 12px;
+      font-family: 'Open Sans', sans-serif;
+      font-size: 0.95rem;
+      color: var(--dark);
+      background: #FAFBFC;
+      transition: all 0.2s;
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--sky);
+      background: var(--white);
+      box-shadow: 0 0 0 4px rgba(0,174,239,0.08);
+    }
+
+    .form-group textarea { resize: vertical; min-height: 120px; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+    .form-submit {
+      width: 100%;
+      padding: 18px;
+      background: var(--yellow);
+      color: var(--navy);
+      border: none;
+      border-radius: 50px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-top: 8px;
+      letter-spacing: 0.3px;
+    }
+
+    .form-submit:hover {
+      background: var(--sky);
+      color: var(--white);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0,174,239,0.3);
+    }
+
+    .form-note {
+      text-align: center;
+      font-size: 0.8rem;
+      color: #999;
+      margin-top: 16px;
+    }
+
+    /* ── WHATSAPP SECTION ── */
+    .whatsapp-section {
+      background: var(--navy);
+      padding: 80px 5%;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .whatsapp-section::before {
+      content: '';
+      position: absolute;
+      top: -80px; right: -80px;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(37,211,102,0.08) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .whatsapp-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(37,211,102,0.3);
+      border-radius: 24px;
+      padding: 48px;
+      max-width: 600px;
+      margin: 0 auto;
+      position: relative; z-index: 1;
+    }
+
+    .whatsapp-icon-big {
+      font-size: 4rem;
+      display: block;
+      margin-bottom: 20px;
+    }
+
+    .whatsapp-card h2 {
+      color: var(--white);
+      font-size: 1.8rem;
+      margin-bottom: 12px;
+    }
+
+    .whatsapp-card p {
+      color: rgba(255,255,255,0.7);
+      line-height: 1.7;
+      margin-bottom: 32px;
+    }
+
+    .btn-whatsapp {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--green);
+      color: var(--white);
+      padding: 18px 40px;
+      border-radius: 50px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 24px rgba(37,211,102,0.3);
+    }
+
+    .btn-whatsapp:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 40px rgba(37,211,102,0.4);
+      background: #1DA851;
+    }
+
+    /* ── FAQ ── */
+    .faq {
+      background: var(--light);
+      padding: 90px 5%;
+    }
+
+    .faq-header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+
+    .faq-header p {
+      color: #555;
+      max-width: 480px;
+      margin: 16px auto 0;
+      line-height: 1.7;
+    }
+
+    .faq-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .faq-item {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+      border-left: 4px solid var(--yellow);
+      transition: all 0.3s ease;
+    }
+
+    .faq-item:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(0,59,115,0.08);
+    }
+
+    .faq-item h4 {
+      color: var(--navy);
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+
+    .faq-item p {
+      color: #666;
+      font-size: 0.88rem;
+      line-height: 1.6;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #001F3F;
+      color: var(--white);
+      padding: 60px 5% 32px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 60px;
+      margin-bottom: 48px;
+    }
+
+    .footer-brand-name {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 1.8rem;
+      margin-bottom: 6px;
+    }
+
+    .footer-brand-name span { color: var(--sky); }
+    .footer-tagline { color: var(--sky); font-style: italic; font-size: 0.9rem; margin-bottom: 20px; }
+
+    .footer-brand p {
+      color: rgba(255,255,255,0.6);
+      font-size: 0.9rem;
+      line-height: 1.7;
+      max-width: 320px;
+    }
+
+    .footer-col h4 {
+      font-size: 0.85rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--yellow);
+      margin-bottom: 20px;
+    }
+
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col ul a { color: rgba(255,255,255,0.65); font-size: 0.9rem; transition: color 0.2s; }
+    .footer-col ul a:hover { color: var(--white); }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.4);
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* ── WHATSAPP FLOAT ── */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 30px; right: 30px;
+      width: 60px; height: 60px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      z-index: 9999;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+      transition: all 0.3s ease;
+      text-decoration: none;
+    }
+
+    .whatsapp-float:hover { transform: scale(1.1); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .page-hero-content > * {
+      animation: fadeUp 0.7s ease forwards;
+      opacity: 0;
+    }
+
+    .page-hero-content > *:nth-child(1) { animation-delay: 0.1s; }
+    .page-hero-content > *:nth-child(2) { animation-delay: 0.2s; }
+    .page-hero-content > *:nth-child(3) { animation-delay: 0.3s; }
+    .page-hero-content > *:nth-child(4) { animation-delay: 0.4s; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .quick-grid { grid-template-columns: 1fr; }
+      .quick-item { border-right: none; border-bottom: 1px solid rgba(0,59,115,0.15); }
+      .contact-main { grid-template-columns: 1fr; }
+      .faq-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .nav-links { display: none; }
+    }
+
+    @media (max-width: 600px) {
+      .form-row { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .contact-form-wrap { padding: 32px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <a href="index.html" class="nav-logo-text">MEDI<span>VIAJE</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Inicio</a></li>
+    <li><a href="servicios.html">Servicios</a></li>
+    <li><a href="como-funciona.html">Cómo Funciona</a></li>
+    <li><a href="nosotros.html">Nosotros</a></li>
+    <li><a href="contacto.html" class="active">Contacto</a></li>
+    <li><a href="contacto.html" class="nav-cta">Agenda tu Viaje</a></li>
+  </ul>
+</nav>
+
+<!-- ── PAGE HERO ── -->
+<section class="page-hero">
+  <div class="page-hero-content">
+    <div class="breadcrumb">
+      <a href="index.html">Inicio</a>
+      <span>›</span>
+      <span>Contacto</span>
+    </div>
+    <span class="page-hero-label">Estamos Aquí para Ti</span>
+    <h1>Contáctanos y<br><span>agenda tu viaje hoy.</span></h1>
+    <p>Estamos disponibles para ayudarte a coordinar tu transportación médica. Llámanos, escríbenos por WhatsApp o llena el formulario.</p>
+  </div>
+</section>
+
+<!-- ── QUICK CONTACT STRIP ── -->
+<div class="quick-contact">
+  <div class="quick-grid">
+    <a href="tel:7872875192" class="quick-item">
+      <div class="quick-icon">📞</div>
+      <div>
+        <span class="quick-label">Llámanos</span>
+        <span class="quick-value">(787) 287-5192</span>
+      </div>
+    </a>
+    <a href="https://wa.me/17872875192" target="_blank" class="quick-item">
+      <div class="quick-icon">💬</div>
+      <div>
+        <span class="quick-label">WhatsApp</span>
+        <span class="quick-value">(787) 287-5192</span>
+      </div>
+    </a>
+    <a href="mailto:mediviajepr@gmail.com" class="quick-item">
+      <div class="quick-icon">✉️</div>
+      <div>
+        <span class="quick-label">Correo Electrónico</span>
+        <span class="quick-value">mediviajepr@gmail.com</span>
+      </div>
+    </a>
+  </div>
+</div>
+
+<!-- ── MAIN CONTACT ── -->
+<section class="contact-main">
+  <div class="contact-info">
+    <span class="section-label">Información de Contacto</span>
+    <h2 class="section-title">Todas las Formas de Contactarnos</h2>
+    <p>Elige la forma que sea más conveniente para ti. Estamos listos para ayudarte a coordinar tu próximo viaje médico.</p>
+
+    <div class="contact-cards">
+      <a href="tel:7872875192" class="contact-card">
+        <div class="contact-card-icon phone">📞</div>
+        <div>
+          <span class="contact-card-label">Teléfono Principal</span>
+          <span class="contact-card-value">(787) 287-5192</span>
+          <span class="contact-card-sub">Llámanos directamente para reservar</span>
+        </div>
+      </a>
+
+      <a href="https://wa.me/17872875192" target="_blank" class="contact-card">
+        <div class="contact-card-icon whatsapp">💬</div>
+        <div>
+          <span class="contact-card-label">WhatsApp</span>
+          <span class="contact-card-value">(787) 287-5192</span>
+          <span class="contact-card-sub">Escríbenos en cualquier momento</span>
+        </div>
+      </a>
+
+      <a href="mailto:mediviajepr@gmail.com" class="contact-card">
+        <div class="contact-card-icon email">✉️</div>
+        <div>
+          <span class="contact-card-label">Correo Electrónico</span>
+          <span class="contact-card-value">mediviajepr@gmail.com</span>
+          <span class="contact-card-sub">Te respondemos en menos de 24 horas</span>
+        </div>
+      </a>
+
+      <div class="contact-card">
+        <div class="contact-card-icon hours">🕐</div>
+        <div>
+          <span class="contact-card-label">Horario de Servicio</span>
+          <span class="contact-card-value">Lun – Sáb: 6:00am – 8:00pm</span>
+          <span class="contact-card-sub">Disponibles para coordinar tu viaje</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FORM -->
+  <div class="contact-form-wrap">
+    <div class="form-header">
+      <h3>📅 Agenda tu Viaje</h3>
+      <p>Completa el formulario y nos comunicaremos contigo para confirmar los detalles de tu reservación.</p>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Nombre <span class="required">*</span></label>
+        <input type="text" placeholder="Tu nombre completo" required />
+      </div>
+      <div class="form-group">
+        <label>Apellido <span class="required">*</span></label>
+        <input type="text" placeholder="Tu apellido" required />
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Teléfono <span class="required">*</span></label>
+        <input type="tel" placeholder="(787) 000-0000" required />
+      </div>
+      <div class="form-group">
+        <label>Correo Electrónico</label>
+        <input type="email" placeholder="tucorreo@email.com" />
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Tipo de Servicio <span class="required">*</span></label>
+      <select required>
+        <option value="">Selecciona un servicio...</option>
+        <option>Cita Médica General</option>
+        <option>Tratamiento de Diálisis</option>
+        <option>Quimioterapia / Radioterapia</option>
+        <option>Cita de Salud Mental</option>
+        <option>Post-Cirugía / Alta Hospitalaria</option>
+        <option>Transportación para Adulto Mayor</option>
+        <option>Otro</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Dirección de Recogido <span class="required">*</span></label>
+      <input type="text" placeholder="Tu dirección completa en Puerto Rico" required />
+    </div>
+
+    <div class="form-group">
+      <label>Destino (Hospital / Clínica) <span class="required">*</span></label>
+      <input type="text" placeholder="Nombre y dirección del destino" required />
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Fecha del Viaje <span class="required">*</span></label>
+        <input type="date" required />
+      </div>
+      <div class="form-group">
+        <label>Hora de la Cita <span class="required">*</span></label>
+        <input type="time" required />
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Seguro Médico</label>
+      <select>
+        <option value="">Selecciona tu seguro...</option>
+        <option>Medicare</option>
+        <option>Medicaid / Mi Salud</option>
+        <option>Triple-S Advantage</option>
+        <option>Seguro Privado</option>
+        <option>Pago Particular</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Información Adicional</label>
+      <textarea placeholder="¿Necesitas asistencia especial? ¿Usas silla de ruedas? ¿Tienes alguna necesidad especial que debamos saber?"></textarea>
+    </div>
+
+    <button class="form-submit">📅 Enviar Solicitud de Viaje</button>
+    <p class="form-note">Al enviar este formulario, nos comunicaremos contigo para confirmar tu reservación. Los campos con * son requeridos.</p>
+  </div>
+</section>
+
+<!-- ── WHATSAPP SECTION ── -->
+<section class="whatsapp-section">
+  <div class="whatsapp-card">
+    <span class="whatsapp-icon-big">💬</span>
+    <h2>¿Prefieres WhatsApp?</h2>
+    <p>La forma más rápida de contactarnos es por WhatsApp. Escríbenos con tu nombre, dirección, destino y fecha de tu cita y te respondemos de inmediato.</p>
+    <a href="https://wa.me/17872875192?text=Hola%20MediViaje%2C%20me%20gustar%C3%ADa%20agendar%20un%20viaje%20m%C3%A9dico." target="_blank" class="btn-whatsapp">
+      💬 Chatear por WhatsApp
+    </a>
+  </div>
+</section>
+
+<!-- ── FAQ ── -->
+<section class="faq">
+  <div class="faq-header">
+    <span class="section-label">Resolvemos tus Dudas</span>
+    <h2 class="section-title">Preguntas Frecuentes</h2>
+    <p>Aquí respondemos las preguntas más comunes sobre nuestro servicio.</p>
+  </div>
+  <div class="faq-grid">
+    <div class="faq-item">
+      <h4>¿Con cuánta anticipación debo reservar?</h4>
+      <p>Recomendamos reservar con al menos 24 horas de anticipación. Para tratamientos frecuentes como diálisis podemos coordinar un horario fijo semanal.</p>
+    </div>
+    <div class="faq-item">
+      <h4>¿Aceptan mi seguro médico?</h4>
+      <p>Trabajamos con Medicare, Medicaid, Triple-S Advantage y varios seguros privados. Contáctanos para verificar si tu plan está cubierto.</p>
+    </div>
+    <div class="faq-item">
+      <h4>¿El conductor me ayuda a entrar al vehículo?</h4>
+      <p>Sí. Nuestros conductores están capacitados para asistir a pacientes que necesiten ayuda para movilizarse de forma segura y con dignidad.</p>
+    </div>
+    <div class="faq-item">
+      <h4>¿Qué pasa si mi cita se atrasa?</h4>
+      <p>Nos coordinamos contigo para ajustar el tiempo de recogido. Tu comodidad es nuestra prioridad y estamos disponibles durante toda la espera.</p>
+    </div>
+    <div class="faq-item">
+      <h4>¿Sirven en toda Puerto Rico?</h4>
+      <p>Servimos varias áreas de Puerto Rico. Contáctanos con tu dirección y te confirmamos si está dentro de nuestra zona de cobertura.</p>
+    </div>
+    <div class="faq-item">
+      <h4>¿Cómo confirmo mi reservación?</h4>
+      <p>Una vez envíes tu solicitud te contactaremos por teléfono o WhatsApp para confirmar todos los detalles de tu viaje.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-brand-name">MEDI<span>VIAJE</span></div>
+      <div class="footer-tagline">Te llevamos a tu cita</div>
+      <p>Servicio de transportación médica no emergente en Puerto Rico. Confiable, puntual y con el calor humano que mereces.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navegación</h4>
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="servicios.html">Servicios</a></li>
+        <li><a href="como-funciona.html">Cómo Funciona</a></li>
+        <li><a href="nosotros.html">Nosotros</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contacto</h4>
+      <ul>
+        <li><a href="tel:7872875192">📞 (787) 287-5192</a></li>
+        <li><a href="mailto:mediviajepr@gmail.com">✉️ mediviajepr@gmail.com</a></li>
+        <li><a href="https://wa.me/17872875192" target="_blank">💬 WhatsApp</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 MediViaje. Todos los derechos reservados.</span>
+    <span>Más que transporte, acompañamos tu bienestar. 🏥</span>
+  </div>
+</footer>
+
+<!-- ── WHATSAPP FLOAT ── -->
+<a href="https://wa.me/17872875192" class="whatsapp-float" target="_blank">💬</a>
+
+</body>
+</html>

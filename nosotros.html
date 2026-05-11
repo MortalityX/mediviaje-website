@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nosotros – MediViaje</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:   #003B73;
+      --sky:    #00AEEF;
+      --yellow: #F4C300;
+      --dark:   #2C2C2C;
+      --light:  #F5F7FA;
+      --white:  #FFFFFF;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Open Sans', sans-serif; color: var(--dark); background: var(--white); }
+    h1, h2, h3, h4 { font-family: 'Montserrat', sans-serif; font-weight: 700; }
+    a { text-decoration: none; color: inherit; }
+
+    .btn {
+      display: inline-block;
+      padding: 16px 36px;
+      border-radius: 50px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      border: none;
+      transition: all 0.3s ease;
+    }
+
+    .btn-primary { background: var(--yellow); color: var(--navy); }
+    .btn-primary:hover { background: var(--sky); color: var(--white); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,174,239,0.35); }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      background: var(--navy);
+      padding: 0 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.2);
+    }
+
+    .nav-logo-text {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 1.5rem;
+      color: var(--white);
+      letter-spacing: 1px;
+    }
+
+    .nav-logo-text span { color: var(--sky); }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--white);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--yellow); }
+    .nav-links a.active { color: var(--yellow); }
+
+    .nav-cta {
+      background: var(--yellow);
+      color: var(--navy) !important;
+      padding: 10px 24px;
+      border-radius: 50px;
+      font-weight: 700 !important;
+    }
+
+    .nav-cta:hover { background: var(--sky) !important; color: var(--white) !important; }
+
+    /* ── PAGE HERO ── */
+    .page-hero {
+      background: var(--navy);
+      padding: 140px 5% 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page-hero::before {
+      content: '';
+      position: absolute;
+      top: -100px; right: -100px;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(0,174,239,0.12) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .page-hero::after {
+      content: '';
+      position: absolute;
+      bottom: -60px; left: 30%;
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(244,195,0,0.07) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .page-hero-content { position: relative; z-index: 2; max-width: 700px; }
+
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 24px;
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.6);
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    .breadcrumb a { color: var(--sky); transition: color 0.2s; }
+    .breadcrumb a:hover { color: var(--yellow); }
+    .breadcrumb span { color: rgba(255,255,255,0.4); }
+
+    .page-hero-label {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--sky);
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .page-hero h1 {
+      font-size: clamp(2.2rem, 4vw, 3.2rem);
+      color: var(--white);
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+
+    .page-hero h1 span { color: var(--yellow); }
+
+    .page-hero p {
+      color: rgba(255,255,255,0.75);
+      font-size: 1.1rem;
+      line-height: 1.7;
+      max-width: 580px;
+    }
+
+    /* ── MISSION SECTION ── */
+    .mission {
+      padding: 90px 5%;
+      background: var(--white);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .mission-image {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0,59,115,0.15);
+    }
+
+    .mission-image img {
+      width: 100%;
+      height: 520px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .mission-image-badge {
+      position: absolute;
+      bottom: 24px;
+      left: 24px;
+      background: var(--yellow);
+      color: var(--navy);
+      padding: 16px 20px;
+      border-radius: 16px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      line-height: 1.4;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+    }
+
+    .section-label {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--sky);
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      color: var(--navy);
+      margin-bottom: 20px;
+      line-height: 1.2;
+    }
+
+    .mission-text p {
+      color: #555;
+      line-height: 1.8;
+      margin-bottom: 20px;
+      font-size: 1rem;
+    }
+
+    /* ── MVV CARDS ── */
+    .mvv {
+      background: var(--navy);
+      padding: 90px 5%;
+    }
+
+    .mvv-header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+
+    .mvv-header h2 { color: var(--white); }
+    .mvv-header p { color: rgba(255,255,255,0.7); max-width: 520px; margin: 16px auto 0; line-height: 1.7; }
+
+    .mvv-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .mvv-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 24px;
+      padding: 40px 32px;
+      text-align: center;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mvv-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--sky), var(--yellow));
+    }
+
+    .mvv-card:hover {
+      background: rgba(255,255,255,0.08);
+      transform: translateY(-8px);
+      box-shadow: 0 24px 48px rgba(0,0,0,0.2);
+    }
+
+    .mvv-icon {
+      font-size: 2.8rem;
+      margin-bottom: 20px;
+      display: block;
+    }
+
+    .mvv-card h3 {
+      color: var(--yellow);
+      font-size: 1.2rem;
+      margin-bottom: 16px;
+    }
+
+    .mvv-card p {
+      color: rgba(255,255,255,0.75);
+      line-height: 1.7;
+      font-size: 0.95rem;
+    }
+
+    /* ── VALUES ── */
+    .values {
+      background: var(--light);
+      padding: 90px 5%;
+    }
+
+    .values-header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+
+    .values-header p {
+      color: #555;
+      max-width: 520px;
+      margin: 16px auto 0;
+      line-height: 1.7;
+    }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .value-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 36px;
+      display: flex;
+      gap: 24px;
+      align-items: flex-start;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+      transition: all 0.3s ease;
+      border-left: 5px solid transparent;
+    }
+
+    .value-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(0,59,115,0.1);
+      border-left-color: var(--yellow);
+    }
+
+    .value-icon {
+      width: 64px; height: 64px;
+      min-width: 64px;
+      background: linear-gradient(135deg, var(--navy), var(--sky));
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+    }
+
+    .value-card h3 {
+      color: var(--navy);
+      margin-bottom: 8px;
+      font-size: 1.1rem;
+    }
+
+    .value-card p {
+      color: #666;
+      font-size: 0.92rem;
+      line-height: 1.6;
+    }
+
+    /* ── TEAM ── */
+    .team {
+      background: var(--white);
+      padding: 90px 5%;
+      text-align: center;
+    }
+
+    .team-header { margin-bottom: 56px; }
+    .team-header p { color: #555; max-width: 520px; margin: 16px auto 0; line-height: 1.7; }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      margin-bottom: 56px;
+    }
+
+    .team-card {
+      background: var(--light);
+      border-radius: 20px;
+      padding: 36px 24px;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    .team-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(0,59,115,0.1);
+    }
+
+    .team-avatar {
+      width: 90px; height: 90px;
+      background: linear-gradient(135deg, var(--navy), var(--sky));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      margin: 0 auto 20px;
+      border: 4px solid var(--yellow);
+    }
+
+    .team-card h3 {
+      color: var(--navy);
+      margin-bottom: 4px;
+      font-size: 1.05rem;
+    }
+
+    .team-card .role {
+      color: var(--sky);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: 0.85rem;
+      margin-bottom: 12px;
+    }
+
+    .team-card p {
+      color: #666;
+      font-size: 0.88rem;
+      line-height: 1.6;
+    }
+
+    /* ── STATS STRIP ── */
+    .stats-strip {
+      background: var(--yellow);
+      padding: 60px 5%;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+      text-align: center;
+    }
+
+    .stat-item { }
+
+    .stat-number {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 3rem;
+      color: var(--navy);
+      display: block;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .stat-label {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--navy);
+      opacity: 0.75;
+    }
+
+    /* ── CTA ── */
+    .cta {
+      background: var(--navy);
+      padding: 90px 5%;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta::before {
+      content: '';
+      position: absolute;
+      top: -100px; right: -100px;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(0,174,239,0.1) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .cta h2 {
+      color: var(--white);
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      margin-bottom: 16px;
+      position: relative; z-index: 1;
+    }
+
+    .cta p {
+      color: rgba(255,255,255,0.75);
+      font-size: 1.05rem;
+      max-width: 500px;
+      margin: 0 auto 40px;
+      line-height: 1.7;
+      position: relative; z-index: 1;
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+      position: relative; z-index: 1;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 2px solid var(--white);
+      padding: 16px 36px;
+      border-radius: 50px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+    }
+
+    .btn-outline:hover {
+      background: var(--white);
+      color: var(--navy);
+      transform: translateY(-2px);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #001F3F;
+      color: var(--white);
+      padding: 60px 5% 32px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 60px;
+      margin-bottom: 48px;
+    }
+
+    .footer-brand-name {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 1.8rem;
+      margin-bottom: 6px;
+    }
+
+    .footer-brand-name span { color: var(--sky); }
+    .footer-tagline { color: var(--sky); font-style: italic; font-size: 0.9rem; margin-bottom: 20px; }
+
+    .footer-brand p {
+      color: rgba(255,255,255,0.6);
+      font-size: 0.9rem;
+      line-height: 1.7;
+      max-width: 320px;
+    }
+
+    .footer-col h4 {
+      font-size: 0.85rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--yellow);
+      margin-bottom: 20px;
+    }
+
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col ul a { color: rgba(255,255,255,0.65); font-size: 0.9rem; transition: color 0.2s; }
+    .footer-col ul a:hover { color: var(--white); }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.4);
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* ── WHATSAPP ── */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 30px; right: 30px;
+      width: 60px; height: 60px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      z-index: 9999;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+      transition: all 0.3s ease;
+      text-decoration: none;
+    }
+
+    .whatsapp-float:hover { transform: scale(1.1); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .page-hero-content > * {
+      animation: fadeUp 0.7s ease forwards;
+      opacity: 0;
+    }
+
+    .page-hero-content > *:nth-child(1) { animation-delay: 0.1s; }
+    .page-hero-content > *:nth-child(2) { animation-delay: 0.2s; }
+    .page-hero-content > *:nth-child(3) { animation-delay: 0.3s; }
+    .page-hero-content > *:nth-child(4) { animation-delay: 0.4s; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .mission { grid-template-columns: 1fr; }
+      .mission-image { display: none; }
+      .mvv-grid { grid-template-columns: 1fr; }
+      .values-grid { grid-template-columns: 1fr; }
+      .team-grid { grid-template-columns: 1fr 1fr; }
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .nav-links { display: none; }
+    }
+
+    @media (max-width: 600px) {
+      .team-grid { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <a href="index.html" class="nav-logo-text">MEDI<span>VIAJE</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Inicio</a></li>
+    <li><a href="servicios.html">Servicios</a></li>
+    <li><a href="como-funciona.html">Cómo Funciona</a></li>
+    <li><a href="nosotros.html" class="active">Nosotros</a></li>
+    <li><a href="contacto.html">Contacto</a></li>
+    <li><a href="contacto.html" class="nav-cta">Agenda tu Viaje</a></li>
+  </ul>
+</nav>
+
+<!-- ── PAGE HERO ── -->
+<section class="page-hero">
+  <div class="page-hero-content">
+    <div class="breadcrumb">
+      <a href="index.html">Inicio</a>
+      <span>›</span>
+      <span>Nosotros</span>
+    </div>
+    <span class="page-hero-label">Nuestra Historia</span>
+    <h1>Más que transporte,<br><span>una misión de vida.</span></h1>
+    <p>En MediViaje nacemos con un propósito claro: garantizar que ningún paciente en Puerto Rico deje de asistir a su cita médica por falta de transportación confiable.</p>
+  </div>
+</section>
+
+<!-- ── MISSION ── -->
+<section class="mission">
+  <div class="mission-image">
+    <img src="141443.jpg" alt="MediViaje – Acompañando tu bienestar" />
+    <div class="mission-image-badge">
+      🏥 Servicio Confiable<br>Humano y Profesional
+    </div>
+  </div>
+  <div class="mission-text">
+    <span class="section-label">Quiénes Somos</span>
+    <h2 class="section-title">El Corazón detrás de MediViaje</h2>
+    <p>MediViaje nace con una misión clara: garantizar que ningún paciente en Puerto Rico deje de asistir a su cita médica por falta de transportación. Somos un equipo comprometido con el bienestar de nuestros pasajeros.</p>
+    <p>Brindamos un servicio que va más allá del transporte — acompañamos, cuidamos y servimos. Cada traslado es una oportunidad de hacer una diferencia real en la vida de alguien.</p>
+    <p>Con conductores capacitados, vehículos en óptimas condiciones y un equipo dedicado, nos aseguramos de que cada paciente llegue a su destino con tiempo, comodidad y dignidad.</p>
+    <a href="contacto.html" class="btn btn-primary" style="margin-top: 12px;">📅 Agenda tu Viaje</a>
+  </div>
+</section>
+
+<!-- ── MVV ── -->
+<section class="mvv">
+  <div class="mvv-header">
+    <span class="section-label" style="color: var(--sky);">Nuestros Pilares</span>
+    <h2 style="color: var(--white); font-size: clamp(1.8rem, 3vw, 2.4rem);">Misión, Visión y Valores</h2>
+    <p>Los principios que guían cada traslado y cada decisión que tomamos.</p>
+  </div>
+  <div class="mvv-grid">
+    <div class="mvv-card">
+      <span class="mvv-icon">🎯</span>
+      <h3>Misión</h3>
+      <p>Proveer transportación médica segura, puntual y humana para pacientes que necesitan llegar a sus citas con tranquilidad y confianza. Tu salud es nuestra prioridad.</p>
+    </div>
+    <div class="mvv-card">
+      <span class="mvv-icon">🔭</span>
+      <h3>Visión</h3>
+      <p>Ser la empresa de transportación médica de mayor confianza en Puerto Rico, reconocida por nuestro trato humano, puntualidad y excelencia en servicio.</p>
+    </div>
+    <div class="mvv-card">
+      <span class="mvv-icon">⭐</span>
+      <h3>Valores</h3>
+      <p>Puntualidad · Respeto · Compasión · Confiabilidad · Profesionalismo. Estos no son solo palabras — son el estándar que cumplimos en cada viaje.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── VALUES ── -->
+<section class="values">
+  <div class="values-header">
+    <span class="section-label">Lo Que Nos Define</span>
+    <h2 class="section-title">Por Qué Elegirnos</h2>
+    <p>Cada aspecto de nuestro servicio está diseñado para darte tranquilidad y confianza.</p>
+  </div>
+  <div class="values-grid">
+    <div class="value-card">
+      <div class="value-icon">🤝</div>
+      <div>
+        <h3>Compromiso</h3>
+        <p>Nos comprometemos con tu bienestar en cada traslado. No eres solo un pasajero — eres la razón por la que existimos.</p>
+      </div>
+    </div>
+    <div class="value-card">
+      <div class="value-icon">🛡️</div>
+      <div>
+        <h3>Seguridad</h3>
+        <p>Un servicio seguro, con conductores capacitados y unidades en excelente condición. Tu seguridad no es negociable.</p>
+      </div>
+    </div>
+    <div class="value-card">
+      <div class="value-icon">❤️</div>
+      <div>
+        <h3>Empatía</h3>
+        <p>Tratamos a cada paciente con respeto, comprensión y calidez humana. Entendemos que cada viaje tiene una historia detrás.</p>
+      </div>
+    </div>
+    <div class="value-card">
+      <div class="value-icon">⏰</div>
+      <div>
+        <h3>Puntualidad</h3>
+        <p>Valoramos tu tiempo. Llegamos a la hora pactada para que llegues tranquilo y a tiempo a tu cita médica.</p>
+      </div>
+    </div>
+    <div class="value-card">
+      <div class="value-icon">🏥</div>
+      <div>
+        <h3>Profesionalismo</h3>
+        <p>Conductores certificados, uniformados y entrenados en asistencia a pacientes. Siempre presentables y respetuosos.</p>
+      </div>
+    </div>
+    <div class="value-card">
+      <div class="value-icon">🌟</div>
+      <div>
+        <h3>Confiabilidad</h3>
+        <p>Cuando confirmas tu viaje con MediViaje, puedes estar tranquilo. Estamos ahí cuando nos necesitas, siempre.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── STATS ── -->
+<section class="stats-strip">
+  <div class="stats-grid">
+    <div class="stat-item">
+      <span class="stat-number">100%</span>
+      <span class="stat-label">Puntualidad Garantizada</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number">+5</span>
+      <span class="stat-label">Seguros Aceptados</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number">24/7</span>
+      <span class="stat-label">Disponibilidad</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number">PR</span>
+      <span class="stat-label">Servicio en Puerto Rico</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── TEAM ── -->
+<section class="team">
+  <div class="team-header">
+    <span class="section-label">Las Personas detrás del Servicio</span>
+    <h2 class="section-title">Nuestro Equipo</h2>
+    <p>Profesionales comprometidos con tu bienestar en cada traslado.</p>
+  </div>
+  <div class="team-grid">
+    <div class="team-card">
+      <div class="team-avatar">👨‍💼</div>
+      <h3>[Nombre del Fundador]</h3>
+      <div class="role">Fundador & Director</div>
+      <p>Comprometido con crear un servicio de transportación médica que ponga al paciente primero en todo momento.</p>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar">🚗</div>
+      <h3>Nuestros Conductores</h3>
+      <div class="role">Equipo de Transportación</div>
+      <p>Certificados, entrenados y dedicados a brindar el mejor servicio con respeto, puntualidad y calidez humana.</p>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar">📞</div>
+      <h3>Servicio al Cliente</h3>
+      <div class="role">Coordinación de Viajes</div>
+      <p>Disponibles para coordinar tu reservación, responder preguntas y asegurarnos de que todo salga perfecto.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA ── -->
+<section class="cta">
+  <h2>¿Listo para experimentar<br>el servicio MediViaje?</h2>
+  <p>Únete a los pacientes que ya confían en nosotros para llegar a sus citas con tranquilidad y puntualidad.</p>
+  <div class="cta-buttons">
+    <a href="contacto.html" class="btn btn-primary">📅 Agenda tu Viaje</a>
+    <a href="tel:7872875192" class="btn-outline">📞 (787) 287-5192</a>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-brand-name">MEDI<span>VIAJE</span></div>
+      <div class="footer-tagline">Te llevamos a tu cita</div>
+      <p>Servicio de transportación médica no emergente en Puerto Rico. Confiable, puntual y con el calor humano que mereces.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navegación</h4>
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="servicios.html">Servicios</a></li>
+        <li><a href="como-funciona.html">Cómo Funciona</a></li>
+        <li><a href="nosotros.html">Nosotros</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contacto</h4>
+      <ul>
+        <li><a href="tel:7872875192">📞 (787) 287-5192</a></li>
+        <li><a href="mailto:mediviajepr@gmail.com">✉️ mediviajepr@gmail.com</a></li>
+        <li><a href="https://wa.me/17872875192" target="_blank">💬 WhatsApp</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 MediViaje. Todos los derechos reservados.</span>
+    <span>Más que transporte, acompañamos tu bienestar. 🏥</span>
+  </div>
+</footer>
+
+<!-- ── WHATSAPP FLOAT ── -->
+<a href="https://wa.me/17872875192" class="whatsapp-float" target="_blank">💬</a>
+
+</body>
+</html>
